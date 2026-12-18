@@ -1,22 +1,31 @@
 name: on-push-do-docs
-on:
-  push:
 jobs:
   docs:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     steps:
     - uses: actions/checkout@v2
     - name: Run MarkdownSnippets
-      run: |
-        dotnet tool install --global MarkdownSnippets.Tool --version 26.0.1
+      run: 'dotnet tool install --global MarkdownSnippets.Tool --version 26.0.1
+
         mdsnippets ${GITHUB_WORKSPACE}
+
+        '
       shell: bash
     - name: Push changes
-      run: |
-        git config --local user.email "action@github.com"
+      run: 'git config --local user.email "action@github.com"
+
         git config --local user.name "GitHub Action"
+
         git commit -m "Docs changes [skip ci]" -a  || echo "nothing to commit"
+
         remote="https://${GITHUB_ACTOR}:${{secrets.GITHUB_TOKEN}}@github.com/${GITHUB_REPOSITORY}.git"
+
         branch="${GITHUB_REF:11}"
+
         git push "${remote}" ${branch} || echo "nothing to push"
+
+        '
       shell: bash
+'on':
+  push: null
+  workflow_dispatch: null
